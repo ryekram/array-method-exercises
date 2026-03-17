@@ -13,7 +13,6 @@ export function camelize(string) {
 
 export function filterRange(arrList, num1, num2) {
   let filtered = arrList.filter((current) => {
-    console.log(current);
       if(current >= num1 && current <= num2 ) {
         return current;
       }
@@ -29,5 +28,25 @@ export function filterRangeInPlace(arrList, num1, num2) {
   }
   return arrList;
 }
-filterRange([8, 4, 60, 1, 6], 2, 10)
-filterRangeInPlace([5, 3, 8, 1], 1, 4)
+
+export function sortDesc(arrList) {
+  return arrList.sort((current, next) => next - current)
+}
+
+export function copySorted(arrList) {
+  return arrList.slice().sort()
+}
+
+export function shuffleArr(arrList) {
+  return arrList.sort(() => Math.random() - 0.5) //this results randomness of truth and false. so sort() will randomize the order base on this randomness
+}
+export function uniqueArr(arrList) {
+  // return arrList.filter((item, index, arrSelf) => arrSelf.indexOf(item) === index)
+  let result = []
+  for (const item of arrList) {
+    if(!result.includes(item)) {
+      result.push(item)
+    }
+  }
+  return result
+}
