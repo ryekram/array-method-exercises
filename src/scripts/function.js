@@ -50,3 +50,13 @@ export function uniqueArr(arrList) {
   }
   return result
 }
+
+
+//expectation 
+// John, Pete, Mary
+export function mapToName(users) {
+
+  let names = users.map(user => user.name).join(", ")
+  return names;
+}
+

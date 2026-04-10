@@ -6,7 +6,8 @@ import {
   sortDesc,
   copySorted,
   shuffleArr,
-  uniqueArr
+  uniqueArr,
+  mapToName,
 } from "../src/scripts/function.js";
 
 test("should add two numbers correctly", () => {
@@ -74,5 +75,15 @@ test("return an array with unique items of arr", () => {
     ":-O",
   ];
   console.log(uniqueArr(strings));
-  expect(uniqueArr(strings)).toEqual(['Hare', 'Krishna', ':-O']);
+  expect(uniqueArr(strings)).toEqual(["Hare", "Krishna", ":-O"]);
+});
+
+test("Return a stringify names from object", () => {
+  let john = { name: "John", age: 25 };
+  let pete = { name: "Pete", age: 30 };
+  let mary = { name: "Mary", age: 28 };
+
+  let users = [john, pete, mary];
+
+  expect(mapToName(users)).toEqual("John, Pete, Mary");
 });
