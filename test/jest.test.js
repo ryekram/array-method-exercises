@@ -8,6 +8,7 @@ import {
   shuffleArr,
   uniqueArr,
   mapToName,
+  mapToObject,
 } from "../src/scripts/function.js";
 
 test("should add two numbers correctly", () => {
@@ -86,4 +87,21 @@ test("Return a stringify names from object", () => {
   let users = [john, pete, mary];
 
   expect(mapToName(users)).toEqual("John, Pete, Mary");
+});
+
+test("Return a object with fullnames of each user", () => {
+  let john = { name: "John", surname: "Smith", id: 1 };
+  let pete = { name: "Pete", surname: "Hunt", id: 2 };
+  let mary = { name: "Mary", surname: "Key", id: 3 };
+
+  let users = [john, pete, mary];
+  let usersMapped = mapToObject(users);
+
+  expect(usersMapped).toEqual([
+    { fullName: "John Smith", id: 1 },
+    { fullName: "Pete Hunt", id: 2 },
+    { fullName: "Mary Key", id: 3 },
+  ]);
+  expect(usersMapped[0].id).toEqual(1); // 1
+  expect(usersMapped[0].fullName).toEqual("John Smith"); // John Smith
 });

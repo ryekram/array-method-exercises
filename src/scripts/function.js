@@ -60,3 +60,14 @@ export function mapToName(users) {
   return names;
 }
 
+export function mapToObject(users) {
+  return users.map(user => {
+    return {
+      "fullName": `${user.name} ${user.surname}`,
+      "id": user.id
+    }
+  })
+
+}
+
+
