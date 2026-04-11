@@ -66,3 +66,14 @@ export function mapToObject(users) {
     };
   });
 }
+
+// Sort users by age
+export function sortByAge(arr) {
+  return arr.sort((current, next) => current.age - next.age  )
+}
+
+// Get average age
+export function getAverageAge(arr) {
+  let averageAge = arr.reduce((prev, current) =>  prev + current.age , 0) / arr.length
+  return Math.round(averageAge)
+}

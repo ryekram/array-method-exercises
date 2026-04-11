@@ -9,6 +9,8 @@ import {
   uniqueArr,
   mapToName,
   mapToObject,
+  sortByAge,
+  getAverageAge
 } from "../src/scripts/function.js";
 
 test("should add two numbers correctly", () => {
@@ -104,3 +106,30 @@ test("Return a object with fullnames of each user", () => {
   expect(usersMapped[0].id).toEqual(1); // 1
   expect(usersMapped[0].fullName).toEqual("John Smith"); // John Smith
 });
+
+test("Sort users by age", () => {
+  let john = { name: "John", age: 25 };
+  let pete = { name: "Pete", age: 30 };
+  let mary = { name: "Mary", age: 28 };
+
+  let arr = [pete, john, mary];
+
+  sortByAge(arr);
+
+  // now: [john, mary, pete]
+  expect(arr[0].name).toEqual("John"); // John
+  expect(arr[1].name).toEqual("Mary"); // Mary
+  expect(arr[2].name).toEqual("Pete"); // Pete
+});
+
+
+test("Get the average age of the users", () => {
+  let john = { name: "John", age: 25 };
+  let pete = { name: "Pete", age: 30 };
+  let mary = { name: "Mary", age: 28 };
+
+  let arr = [pete, john, mary];
+
+  // now: [john, mary, pete]
+  expect(getAverageAge(arr)).toEqual(28); // John
+})
