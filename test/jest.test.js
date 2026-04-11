@@ -29,7 +29,6 @@ test("Recieve an array and 2 number. return all numbers between two number given
 test("Recieve an array and 2 number. removes from it all values except those that are between a and b", () => {
   expect(filterRangeInPlace([29, 7, 53, 32, 63], 20, 56)).toEqual([29, 53, 32]);
 });
-// let arr = [5, 2, 1, -10, 8];
 test("Sort in decreasing order", () => {
   expect(sortDesc([5, 2, 1, -10, 8])).toEqual([8, 5, 2, 1, -10]);
   expect(sortDesc([61, 17, 44, 55, 56])).toEqual([61, 56, 55, 44, 17]);
