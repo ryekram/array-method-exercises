@@ -10,7 +10,8 @@ import {
   mapToName,
   mapToObject,
   sortByAge,
-  getAverageAge
+  getAverageAge,
+  groupById,
 } from "../src/scripts/function.js";
 
 test("should add two numbers correctly", () => {
@@ -122,7 +123,6 @@ test("Sort users by age", () => {
   expect(arr[2].name).toEqual("Pete"); // Pete
 });
 
-
 test("Get the average age of the users", () => {
   let john = { name: "John", age: 25 };
   let pete = { name: "Pete", age: 30 };
@@ -132,4 +132,19 @@ test("Get the average age of the users", () => {
 
   // now: [john, mary, pete]
   expect(getAverageAge(arr)).toEqual(28); // John
-})
+});
+
+test("Create a group object ID for each users", () => {
+  let users = [
+    { id: "john", name: "John Smith", age: 20 },
+    { id: "ann", name: "Ann Smith", age: 24 },
+    { id: "pete", name: "Pete Peterson", age: 31 },
+  ];
+
+  let usersById = groupById(users);
+  expect(usersById).toEqual({
+    john: { id: "john", name: "John Smith", age: 20 },
+    ann: { id: "ann", name: "Ann Smith", age: 24 },
+    pete: { id: "pete", name: "Pete Peterson", age: 31 },
+  }); // John
+});

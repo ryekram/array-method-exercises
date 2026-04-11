@@ -77,3 +77,17 @@ export function getAverageAge(arr) {
   let averageAge = arr.reduce((prev, current) =>  prev + current.age , 0) / arr.length
   return Math.round(averageAge)
 }
+
+// Create keyed object from array
+
+export function groupById(users) {
+// usersById = {
+//   john: {id: 'john', name: "John Smith", age: 20},
+//   ann: {id: 'ann', name: "Ann Smith", age: 24},
+//   pete: {id: 'pete', name: "Pete Peterson", age: 31},
+// }
+  return users.reduce(( accumulator, user ) => {
+     accumulator[user.id] = user
+     return accumulator
+  }, {})
+}
